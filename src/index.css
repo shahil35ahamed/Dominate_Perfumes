@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #060606;
+  --color-obsidian-soft: #0b0b0c;
+  --color-obsidian-elevated: #111113;
+  --color-brass: #c8a96e;
+  --color-brass-muted: #9e8453;
+  --color-ivory: #ece8e1;
+  --color-ivory-muted: #9c968c;
+  --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #060606;
+    color: #ece8e1;
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #060606;
+    color: #ece8e1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060606;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2b261e;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8f7748;
+  }
+}
+
+.font-display {
+  font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Understated editorial antique-brass accent (no flashy neon gold gradients) */
+.text-gold-metallic {
+  color: #cbb07a;
+}
+
+/* Oval glowing luxury gold buttons with crisp black typography */
+.btn-gold,
+.btn-gold-outline {
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f6e3a8 0%, #dfc062 42%, #c59b32 100%);
+  color: #070706;
+  border: 1px solid rgba(255, 238, 184, 0.65);
+  font-weight: 600;
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.42), 0 8px 26px -6px rgba(212, 175, 55, 0.35),
+    inset 0 1px 0 rgba(255, 250, 230, 0.6);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease;
+}
+
+.btn-gold:hover,
+.btn-gold-outline:hover {
+  transform: translateY(-2px);
+  color: #050504;
+  filter: brightness(1.06);
+  box-shadow: 0 0 36px rgba(232, 198, 96, 0.65), 0 12px 32px -4px rgba(212, 175, 55, 0.48),
+    inset 0 1px 0 rgba(255, 252, 238, 0.85);
+}
+
+.btn-gold-sm {
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f6e3a8 0%, #dfc062 48%, #c59b32 100%);
+  color: #070706;
+  border: 1px solid rgba(255, 238, 184, 0.6);
+  font-weight: 600;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.36), inset 0 1px 0 rgba(255, 250, 230, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-gold-sm:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 0 24px rgba(232, 198, 96, 0.6);
+}
+
+/* Editorial underline link */
+.link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 4px;
+  color: #ece8e1;
+  transition: color 0.3s ease;
+}
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(200, 169, 110, 0.55);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+.link-editorial:hover {
+  color: #c8a96e;
+}
+.link-editorial:hover::after {
+  background-color: #c8a96e;
+  transform: scaleX(1.04);
+}
+
+.gold-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Real SVG fractal film grain (authentic matte print / 35mm cinema texture) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.032;
+  mix-blend-mode: screen;
+}
+
+/* Whisper-quiet luxury marquee */
+@keyframes editorialMarquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: editorialMarquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Tabular figures for crisp aligned LKR pricing */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle luxury image treatment on dark photography */
+.editorial-photo {
+  filter: contrast(1.04) saturate(0.94);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.group:hover .editorial-photo {
+  filter: contrast(1.07) saturate(1.02);
+  transform: scale(1.045);
+}
