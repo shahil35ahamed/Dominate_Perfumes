@@ -68,13 +68,32 @@ export function FragranceNotesSection({ onSelectProduct }: FragranceNotesSection
                 transition={{ duration: 0.45 }}
                 className="relative aspect-[3/4] w-full overflow-hidden bg-[#0c0c0e]"
               >
-                <img
-                  src={active.image}
-                  alt={active.name}
-                  className="h-full w-full object-cover contrast-[1.06] saturate-[0.95]"
-                />
+                {active.video ? (
+                  <video
+                    src={active.video}
+                    poster={active.image}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    preload="metadata"
+                    aria-label={`${active.name} fragrance video`}
+                    className="h-full w-full object-cover contrast-[1.06] saturate-[0.95]"
+                  />
+                ) : (
+                  <img
+                    src={active.image}
+                    alt={active.name}
+                    className="h-full w-full object-cover contrast-[1.06] saturate-[0.95]"
+                  />
+                )}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060606]/75 to-transparent" />
-                <div className="absolute bottom-5 left-6 right-6 flex items-baseline justify-between">
+                <div
+                  className={`absolute left-6 right-6 flex items-baseline justify-between ${
+                    active.video ? 'bottom-12' : 'bottom-5'
+                  }`}
+                >
                   <span className="font-sans text-[10px] tracking-[0.24em] text-[#ece8e1]/85 uppercase">
                     {active.brand}
                   </span>

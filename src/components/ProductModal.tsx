@@ -43,11 +43,26 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
 
             {/* Left Bottle Photography */}
             <div className="relative bg-[#070708] flex items-center justify-center min-h-[300px] md:min-h-[480px] overflow-hidden">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="h-full w-full object-cover object-center"
-              />
+              {product.video ? (
+                <video
+                  src={product.video}
+                  poster={product.image}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  preload="metadata"
+                  aria-label={`${product.name} product video`}
+                  className="h-full w-full object-cover object-center"
+                />
+              ) : (
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-full w-full object-cover object-center"
+                />
+              )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/70 via-transparent to-transparent" />
             </div>
 

@@ -55,6 +55,7 @@ export interface PerfumeProduct {
   category: FragranceCategory
   secondaryCategories: FragranceCategory[]
   image: string
+  video?: string
   accentHex: string
   description: string
   notes: FragranceNotes
@@ -73,6 +74,7 @@ export const PRODUCTS: PerfumeProduct[] = [
     category: "Men's Fragrances",
     secondaryCategories: ['Arabic Perfumes'],
     image: '/images/hawas-ice.jpg',
+    video: '/images/Pouring_and_filling_scent_bottle_5a720fe3.mp4',
     accentHex: '#4f9be8',
     description:
       'Crisp frozen freshness wrapped in aromatic depth — an iconic modern UAE release curated for commanding daytime and evening wear.',
@@ -153,6 +155,7 @@ export const PRODUCTS: PerfumeProduct[] = [
     category: 'Unisex Fragrances',
     secondaryCategories: ['Luxury Collections', 'Arabic Perfumes'],
     image: '/images/liquid-brun.jpg',
+    video: '/videos/liquid-brun.mp4',
     accentHex: '#c67c43',
     description:
       'Warm cognac-amber luxury bottled in faceted bronze glass — opulent, smooth, and tailored for unforgettable nights.',
